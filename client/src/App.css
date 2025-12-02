@@ -1,0 +1,455 @@
+.App {
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: #222;
+    color: white;
+}
+
+.header-hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 100;
+}
+
+.game-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background-color: #333;
+    /* Dark background behind board */
+}
+
+.game-board {
+    position: relative;
+    border: 8px solid #5d4037;
+    border-radius: 10px;
+    width: 90vw;
+    height: 50vw;
+    max-height: 80vh;
+    max-width: 144vh;
+    background-color: #4CAF50;
+    background-image:
+        linear-gradient(45deg, #558b2f 25%, transparent 25%, transparent 75%, #558b2f 75%, #558b2f),
+        linear-gradient(45deg, #558b2f 25%, transparent 25%, transparent 75%, #558b2f 75%, #558b2f);
+    background-size: 100px 100px;
+    background-position: 0 0, 50px 50px;
+    display: grid;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+}
+
+.cell {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: background-color 0.2s;
+}
+
+.cell:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.cell:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.plant {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    font-size: 1.2em;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+:root {
+    --day-bg: linear-gradient(to bottom, #87CEEB, #E0F7FA);
+    --night-bg: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    --grass-light: #4CAF50;
+    --grass-dark: #388E3C;
+    --ui-bg: rgba(0, 0, 0, 0.7);
+    --ui-text: #fff;
+    --accent: #FFD700;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--day-bg);
+    transition: background 2s ease;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Header HUD */
+.header-hud {
+    height: 60px;
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+.resource-display {
+    display: flex;
+    gap: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.resource-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sun-icon {
+    color: #FFD700;
+    text-shadow: 0 0 5px #FFD700;
+}
+
+.brain-icon {
+    color: #FF69B4;
+    text-shadow: 0 0 5px #FF69B4;
+}
+
+/* Game Container */
+.game-container {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Game Board */
+.game-board {
+    flex: 1;
+    display: grid;
+    /* Grid columns/rows set inline */
+    position: relative;
+    background-color: #2E7D32;
+    /* Fallback */
+    margin: 20px;
+    border: 8px solid #3E2723;
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.cell {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.cell:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.05);
+    /* Checkerboard effect */
+}
+
+.cell:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+}
+
+/* Plants */
+.plant {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transition: transform 0.2s;
+}
+
+.plant:hover {
+    transform: scale(1.1);
+}
+
+.plant.peashooter {
+    background: radial-gradient(circle at 30% 30%, #66BB6A, #2E7D32);
+    border: 2px solid #1B5E20;
+}
+
+.plant.sunflower {
+    background: radial-gradient(circle at 30% 30%, #FFEE58, #FBC02D);
+    border: 2px solid #F57F17;
+    color: #3E2723;
+}
+
+.plant.wallnut {
+    background: radial-gradient(circle at 30% 30%, #D7CCC8, #8D6E63);
+    border: 2px solid #5D4037;
+    border-radius: 40%;
+}
+
+.plant.cherrybomb {
+    background: radial-gradient(circle at 30% 30%, #EF5350, #C62828);
+    border: 2px solid #B71C1C;
+    animation: pulse 1s infinite;
+}
+
+.plant.chomper {
+    background: radial-gradient(circle at 30% 30%, #AB47BC, #7B1FA2);
+    border: 2px solid #4A148C;
+    border-radius: 10% 10% 50% 50%;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Zombies */
+.zombie {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    transition: transform 0.1s;
+}
+
+.zombie.basic {
+    background: radial-gradient(circle at 30% 30%, #90CAF9, #42A5F5);
+    border: 2px solid #1565C0;
+}
+
+.zombie.conehead {
+    background: radial-gradient(circle at 30% 30%, #FFCC80, #FB8C00);
+    border: 2px solid #E65100;
+}
+
+.zombie.buckethead {
+    background: radial-gradient(circle at 30% 30%, #B0BEC5, #78909C);
+    border: 2px solid #455A64;
+}
+
+.zombie.football {
+    background: radial-gradient(circle at 30% 30%, #EF9A9A, #C62828);
+    border: 2px solid #B71C1C;
+}
+
+.zombie.gargantuar {
+    background: radial-gradient(circle at 30% 30%, #CE93D8, #8E24AA);
+    border: 2px solid #4A148C;
+    width: 120% !important;
+    height: 120% !important;
+    z-index: 10;
+}
+
+/* Projectiles */
+.projectile {
+    box-shadow: 0 0 5px #76FF03;
+}
+
+/* Explosions */
+.explosion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    animation: explode 0.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Controls Bar */
+.controls-bar {
+    height: 100px;
+    background: var(--ui-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+    backdrop-filter: blur(5px);
+    overflow-x: auto;
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn.active {
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #4CAF50;
+    box-shadow: 0 0 10px #4CAF50;
+}
+
+.control-btn span {
+    font-size: 0.8rem;
+    margin-top: 4px;
+    opacity: 0.8;
+}
+
+/* Shop */
+.shop {
+    width: 250px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+}
+
+.shop h3 {
+    margin-top: 0;
+    text-align: center;
+    color: #FFD700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.upgrade-btn {
+    background: linear-gradient(to right, #FF9800, #F57C00);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.1s;
+}
+
+.upgrade-btn:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+.upgrade-btn small {
+    display: block;
+    opacity: 0.8;
+    font-size: 0.8rem;
+}
+
+/* Lawn Mower */
+.lawn-mower {
+    background: linear-gradient(to right, #ef5350, #c62828);
+    border: 2px solid #b71c1c;
+    border-radius: 5px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    z-index: 50;
+}
+
+.controls-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.shop {
+    background-color: rgba(50, 0, 0, 0.5);
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #555;
+}
+
+button {
+    padding: 8px 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    background-color: #555;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.2s;
+    font-size: 0.9em;
+}
+
+button:hover {
+    background-color: #777;
+}
+
+button.selected {
+    background-color: #4CAF50;
+    color: white;
+    box-shadow: 0 0 10px #4CAF50;
+}
